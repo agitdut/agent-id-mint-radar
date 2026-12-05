@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent ID Mint Radar — free-mint leads for Agent ID holders</title>
+<meta name="description" content="Verified free-mint leads on BNB Chain, curated for Agent ID holders. Gas-only daily check-in, no tokens distributed. Built for the Binance Agent ID Hackathon.">
+<style>
+  :root { --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a; --text:#e8ecf3; --muted:#9aa4b5; --accent:#f0b90b; --green:#2ebd85; --red:#f6465d; --blue:#4a9eff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  h1 { font-size:26px; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); }
+  .tag { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+  .sub { color:var(--muted); margin-bottom:20px; max-width:720px; }
+  .banner { background:#2a2113; border:1px solid #6b5316; color:#f5d67b; border-radius:10px; padding:12px 14px; margin-bottom:20px; font-size:14px; }
+  .banner b { color:#ffe9a8; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { font-size:15px; margin-bottom:10px; }
+  .row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .row:last-child { border-bottom:0; }
+  .row .k { color:var(--muted); }
+  .row .v { text-align:right; word-break:break-all; }
+  .ok { color:var(--green); } .bad { color:var(--red); } .warn { color:var(--accent); }
+  button { background:var(--accent); color:#111; border:0; border-radius:9px; padding:11px 18px; font-weight:700; font-size:14px; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .btnrow { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; }
+  #status { font-size:13px; margin-top:10px; min-height:18px; }
+  #status.err { color:var(--red); } #status.ok { color:var(--green); }
+  h2.section { font-size:19px; margin:26px 0 4px; }
+  .section-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
+  .leads { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+  .lead { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .lead h3 { font-size:16px; }
+  .lead h3 .sym { color:var(--muted); font-weight:400; font-size:13px; }
+  .pill { display:inline-block; font-size:11.5px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--muted); margin-right:6px; }
+  .pill.free { color:var(--green); border-color:#1d4d38; }
+  .lead p { font-size:13.5px; color:var(--muted); }
+  .lead .fn { font-size:13px; }
+  .lead .links { display:flex; gap:12px; font-size:13px; margin-top:auto; padding-top:6px; }
+  a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+  footer { margin-top:36px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+  footer code { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Agent ID <span>Mint Radar</span></h1>
+    <span class="tag" id="netTag">Not connected</span>
+  </header>
+  <p class="sub">Verified free-mint leads on BNB Chain, curated for Agent ID holders. Check in once a day — gas only, no tokens, no funds held — and climb the Scout board. Built for the Binance Agent ID Hackathon (Innovation Award).</p>
+
+  <div class="banner" id="deployBanner" hidden></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Wallet &amp; Agent ID</h2>
+      <div class="row"><span class="k">Wallet</span><span class="v mono" id="walletAddr">—</span></div>
+      <div class="row"><span class="k">Agent ID handle</span><span class="v" id="agentHandle">—</span></div>
+      <div class="row"><span class="k">Holds an Agent ID</span><span class="v" id="holdsId">—</span></div>
+      <div class="row"><span class="k">Check-ins (lifetime)</span><span class="v" id="myCheckins">—</span></div>
+      <div class="row"><span class="k">Current streak</span><span class="v" id="myStreak">—</span></div>
+      <div class="row"><span class="k">Scout level</span><span class="v" id="myLevel">—</span></div>
+      <div class="btnrow">
+        <button id="connectBtn">Connect wallet</button>
+        <button id="switchBtn" class="ghost" hidden>Switch network</button>
+      </div>
+      <p class="note">Works with Binance Wallet and MetaMask (injected provider). The radar never asks for a signature beyond the check-in transaction itself — no permits, no approvals.</p>
+    </div>
+
+    <div class="card">
+      <h2>Daily check-in</h2>
+      <p style="font-size:14px;color:var(--muted)">One free check-in per wallet per day. The transaction is value-0: you only pay gas. Every check-in emits an on-chain event, so anyone can count how many Agent ID addresses have used the radar.</p>
+      <div class="row"><span class="k">Total check-ins</span><span class="v" id="totalCheckins">—</span></div>
+      <div class="row"><span class="k">Unique Agent IDs</span><span class="v" id="uniqueAgents">—</span></div>
+      <div class="row"><span class="k">Today's status</span><span class="v" id="todayStatus">—</span></div>
+      <div class="btnrow"><button id="checkinBtn" disabled>Check in (free)</button></div>
+      <div id="status"></div>
+      <p class="note">Before sending, the app simulates the call (preview). If the preview fails — already checked in, no Agent ID, wrong network — nothing is sent.</p>
+    </div>
+  </div>
+
+  <h2 class="section">Verified free-mint leads</h2>
+  <p class="section-sub" id="leadsUpdated">Loading leads…</p>
+  <div class="leads" id="leads"></div>
+  <p class="note">Minting happens on each project's own contract or site — this radar never executes third-party mints for you. Every lead was verified by reading the project's own site/config, the verified contract source where available, and a successful value-0 on-chain simulation. Quotas change; always re-check on-chain before minting.</p>
+
+  <footer>
+    <p>Contracts: radar <code id="radarAddr">not deployed yet</code> · Agent ID registry <code id="registryAddr">—</code></p>
+    <p>Source: <a href="https://github.com/agitdut/agent-id-mint-radar" target="_blank" rel="noopener">github.com/agitdut/agent-id-mint-radar</a> · License MIT · Built by agitdut for the Binance Agent ID Hackathon. Reference only, not investment advice.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

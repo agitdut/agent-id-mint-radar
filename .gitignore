@@ -1,0 +1,11 @@
+# Build artifacts
+out/
+cache/
+broadcast/
+# Deployer keys / secrets — NEVER commit
+*.key
+.env
+.env.*
+deployments/*.key.json
+# OS
+.DS_Store
