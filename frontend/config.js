@@ -3,7 +3,7 @@
 // Mainnet radar deploys only with the user's explicit approval — until then it is null
 // and the frontend runs in read-only mode (leads + Agent ID check on mainnet still work).
 const CONFIG = {
-  defaultChainId: 97,
+  defaultChainId: 56,
   chains: {
     97: {
       name: "BNB Smart Chain Testnet (Chapel)",
@@ -20,7 +20,7 @@ const CONFIG = {
       // Official SPACE ID Agent ID registry (verified on-chain 5 Dec 2026:
       // balanceOf(0x9187...16b0) = 1, handleOf = "agit").
       registry: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
-      radar: null, // mainnet radar — deploys only with user approval
+      radar: "0xfe4FCF086E99d300e151c05EC2Ff938642CEd1Cd", // mainnet radar — deployed 5 Dec 2026, tx 0x53036c129853251140a3291f6d9dbc9e9cb16eab33b51f0ee7fe6f720eca7f34
     },
   },
 };
