@@ -1,7 +1,7 @@
 // Network + contract configuration for the Agent ID Mint Radar dApp.
-// Testnet addresses are filled in after the Chapel deployment (see DEPLOY.md).
-// Mainnet radar deploys only with the user's explicit approval — until then it is null
-// and the frontend runs in read-only mode (leads + Agent ID check on mainnet still work).
+// Mainnet radar deployed 5 Dec 2026 (0xfe4FCF086E99d300e151c05EC2Ff938642CEd1Cd);
+// testnet Chapel skipped (see DEPLOY.md). Without a wallet the dApp runs in
+// read-only mode (global stats via public RPC; check-in needs a connected Agent ID wallet).
 const CONFIG = {
   defaultChainId: 56,
   chains: {

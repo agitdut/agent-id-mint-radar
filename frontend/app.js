@@ -264,6 +264,22 @@
       } catch (e) { /* stay disconnected */ }
     }
     await loadLeads();
+    // No wallet connected: still show the live radar + global stats via a
+    // read-only public RPC, so first-time visitors (and the demo video) see the
+    // deployed contract instead of "not deployed yet". Connecting a wallet later
+    // replaces this read-only provider in connect()/afterChain().
+    if (!account) {
+      const cfg = chainConfig(CONFIG.defaultChainId);
+      if (cfg && cfg.radar) {
+        chainId = CONFIG.defaultChainId;
+        provider = new ethers.JsonRpcProvider(cfg.rpcUrl);
+        radar = new ethers.Contract(cfg.radar, RADAR_ABI, provider);
+        $("netTag").textContent = cfg.name + " · read-only (connect wallet to check in)";
+        $("registryAddr").textContent = cfg.registry || "—";
+        $("switchBtn").hidden = true;
+        await readRadarStats();
+      }
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
